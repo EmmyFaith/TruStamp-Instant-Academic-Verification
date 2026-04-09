@@ -1,0 +1,30 @@
+{
+  "name": "trustamp-smart-contracts",
+  "version": "1.0.0",
+  "description": "TruStamp Smart Contracts for Stellar Blockchain",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "cargo build --target wasm32-unknown-unknown --release",
+    "test": "cargo test",
+    "deploy": "soroban contract deploy --source-account testnet --network testnet",
+    "invoke": "soroban contract invoke",
+    "install": "soroban contract install --wasm target/wasm32-unknown-unknown/release/trustamp_certificates.wasm --source-account testnet --network testnet",
+    "optimize": "wasm-opt -Oz target/wasm32-unknown-unknown/release/trustamp_certificates.wasm -o target/wasm32-unknown-unknown/release/trustamp_certificates_optimized.wasm"
+  },
+  "dependencies": {
+    "soroban-cli": "^1.0.0",
+    "soroban-sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "wasm-opt": "^0.116.0"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "smart-contracts",
+    "certificates",
+    "blockchain"
+  ],
+  "author": "TruStamp Team",
+  "license": "MIT"
+}
